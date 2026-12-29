@@ -1,0 +1,11 @@
+'use strict';
+let state=MENU,prevState=PLAY,stageIdx=0,themeIdx=0,selWorld=0,settingsFrom='title',menuMode=0;
+let bx=0,by=0,vx=0,vy=0,pbx=0,pby=0,squash=0,inputDir=0;
+let starsLeft=0,deaths=0,stageTime=0,gameT=0,deadT=0,winT=0,acc=0,last=0,animT=0,trailT=0,introT=0;
+let shake=0,flashA=0,flashC=0,zoomT=0,zoomK=1,lastDraw=0,fpsT=0,fpsN=0,busy=false;
+let cssW=0,cssH=0,cw=0,ch=0,ts=10,rox=0,roy=0,dpr=1,rotated=false;
+let daily=false;
+let hintTimer=0,fontStr='900 12px sans-serif',bgDirty=true,menuDirty=true;
+let skyGrad=null,selGrad=null,vigGrad=null;
+const glowSkins=[];
+let glowGold=null,glowWhite=null,glowPurple=null;
