@@ -67,3 +67,4 @@ const mp=DPMulti.setup({
  onExit(){VS=null;vsHold=false;ghost.on=false;toTitle()}
 });
 bind('bVersus',()=>mp.open());
+DPRotate.button({css:'right:12px;bottom:12px',when:()=>!mp.busy&&screens.title.classList.contains('on')});

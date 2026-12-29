@@ -159,8 +159,7 @@ screens.select.addEventListener('pointerdown',e=>{swipeX=e.clientX;swipeOn=true}
 screens.select.addEventListener('pointerup',e=>{
  if(!swipeOn)return;
  swipeOn=false;
- const dx=(rotated?e.clientY:e.clientX)-(rotated?0:swipeX);
- if(rotated)return;
+ const dx=e.clientX-swipeX;
  if(Math.abs(dx)>60){
   lastSwipe=performance.now();
   changeWorld(dx<0?1:-1);
@@ -194,7 +193,7 @@ function refreshSettings(){
  if(save.skin<0||save.skin>=SKIN_COL.length)save.skin=0;
  refreshSkins();
  setSw(tVib,save.vib);setSw(tFps,save.showFps);setSw(tArrows,save.arrows);
- syncSeg('segRot','rot');syncSeg('segRes','res');syncSeg('segFps','fps');
+ setSw(tRot,DPRotate.on);syncSeg('segRes','res');syncSeg('segFps','fps');
  fpsEl.style.display=save.showFps?'block':'none';
  stageEl.classList.toggle('noarrows',!save.arrows);
 }
@@ -319,6 +318,9 @@ Array.prototype.forEach.call($('segSkin').children,b=>b.addEventListener('click'
  writeSave();
  syncSeg('segSkin','skin');
 }));
-bindSeg('segRot','rot',layout);
+const tRot=$('tRot');
+tRot.parentNode.style.display=DPRotate.can?'':'none';
+tRot.addEventListener('click',()=>{ensureAudio();sfx.click();DPRotate.toggle()});
+DPRotate.onChange(v=>setSw(tRot,v));
 bindSeg('segRes','res',layout);
 bindSeg('segFps','fps',()=>{});

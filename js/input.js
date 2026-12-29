@@ -14,10 +14,8 @@ function clearInput(){
  ptIds.fill(-1);keyL=false;keyR=false;
  recomputeDir();
 }
-function localX(e){return rotated?e.clientY:e.clientX}
-function localY(e){return rotated?window.innerWidth-e.clientX:e.clientY}
 function sideOf(e){
- return localX(e)<cssW*0.5?-1:1;
+ return e.clientX<cssW*0.5?-1:1;
 }
 function slotOf(id){
  for(let i=0;i<8;i++)if(ptIds[i]===id)return i;
@@ -32,7 +30,7 @@ ctrl.addEventListener('pointerdown',e=>{
  recomputeDir();
  const k=rpHead;
  rpHead=(rpHead+1)%NRP;
- rpX[k]=localX(e)*dpr;rpY[k]=localY(e)*dpr;rpL[k]=1;
+ rpX[k]=e.clientX*dpr;rpY[k]=e.clientY*dpr;rpL[k]=1;
  vibrate(6);
  e.preventDefault();
 });
@@ -81,16 +79,11 @@ function wake(on){
   wl=null;
  }
 }
-function lockOrient(){
- if(!screen.orientation||!screen.orientation.lock)return;
- const m=save.rot===1?'landscape':save.rot===2?'portrait':'';
- if(m)screen.orientation.lock(m).catch(()=>{});
-}
 function toggleFs(){
  const el=document.documentElement;
  if(document.fullscreenElement){
   document.exitFullscreen().catch(()=>{});
  }else if(el.requestFullscreen){
-  el.requestFullscreen().then(lockOrient).catch(()=>{});
+  el.requestFullscreen().catch(()=>{});
  }else toast('이 브라우저는 전체화면을 지원하지 않아요');
 }

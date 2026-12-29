@@ -1,12 +1,9 @@
 'use strict';
 function layout(){
  const vw=window.innerWidth,vh=window.innerHeight;
- const devLand=vw>=vh;
- rotated=(save.rot===1&&!devLand)||(save.rot===2&&devLand);
- cssW=rotated?vh:vw;cssH=rotated?vw:vh;
+ cssW=vw;cssH=vh;
  stageEl.style.width=cssW+'px';
  stageEl.style.height=cssH+'px';
- stageEl.style.transform=rotated?'translate('+vw+'px,0) rotate(90deg)':'none';
  stageEl.style.setProperty('--u',(Math.min(cssW,cssH)/100)+'px');
  const land=cssW>=cssH;
  stageEl.classList.toggle('land',land);
