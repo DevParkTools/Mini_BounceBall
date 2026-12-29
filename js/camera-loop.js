@@ -76,11 +76,4 @@ function frame(ms){
  if(mf>0&&now-lastDraw<mf-0.003)return;
  lastDraw=now;
  render();
- if(save.showFps){
-  fpsN++;
-  if(now-fpsT>=0.5){
-   fpsEl.textContent=Math.round(fpsN/(now-fpsT))+' FPS · '+cw+'x'+ch;
-   fpsN=0;fpsT=now;
-  }
- }
 }

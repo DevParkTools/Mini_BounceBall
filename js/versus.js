@@ -37,17 +37,11 @@ function vsAiGhost(){
  ghost.on=true;ghost.i=i;
 }
 
-let vsQuitAt=0;
-function vsQuit(){
- const n=Date.now();
- if(n-vsQuitAt<2500){mp.leave();return;}
- vsQuitAt=n;
- mp.toast('한 번 더 누르면 대전을 그만둡니다');
-}
+function vsQuit(){DPSettings.open('game');}
 
 const mp=DPMulti.setup({
  game:'Mini_BounceBall',version:1,title:'용암 형제 대결',desc:'똑같은 방 세 개를 먼저 건너가면 승리. 흐릿한 공이 상대입니다.',
- rule:'goal',goal:VS_ROOMS*100,time:150,unit:'%',aiScore:[380,560,840],hudTop:64,
+ rule:'goal',goal:VS_ROOMS*100,time:150,unit:'%',aiScore:[260,390,600],hudTop:64,
  theme:{accent:'#ff4d5e',accentInk:'#ffffff',bg:'#fff3dc',ink:'#2b1d1a',line:'#2b1d1a'},
  onPrepare(m){
   VS=m;vsIdx=0;vsHold=true;
@@ -67,4 +61,4 @@ const mp=DPMulti.setup({
  onExit(){VS=null;vsHold=false;ghost.on=false;toTitle()}
 });
 bind('bVersus',()=>mp.open());
-DPRotate.button({css:'right:12px;bottom:12px',when:()=>!mp.busy&&screens.title.classList.contains('on')});
+DPRotate.button({css:'right:12px;bottom:12px',when:()=>!mp.busy&&!DPSettings.isOpen&&screens.title.classList.contains('on')});

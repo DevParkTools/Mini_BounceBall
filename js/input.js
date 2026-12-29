@@ -1,10 +1,10 @@
 'use strict';
-const ptIds=new Int32Array(8).fill(-1),ptSide=new Int8Array(8);
+const ptIds=new Int32Array(8).fill(-1),ptSide=new Int8Array(8),ptX=new Float32Array(8);
 let keyL=false,keyR=false;
 function recomputeDir(){
  let l=keyL,r=keyR;
  for(let i=0;i<8;i++){
-  if(ptIds[i]>=0){if(ptSide[i]<0)l=true;else r=true}
+  if(ptIds[i]>=0){if(ptSide[i]<0)l=true;else if(ptSide[i]>0)r=true}
  }
  inputDir=(r?1:0)-(l?1:0);
  arL.classList.toggle('on',l);
@@ -17,6 +17,15 @@ function clearInput(){
 function sideOf(e){
  return e.clientX<cssW*0.5?-1:1;
 }
+function slideSide(e,slot){
+ const d=e.clientX-ptX[slot],lim=Math.max(8,Math.min(cssW,cssH)*0.022),far=lim*2.4;
+ let s=ptSide[slot];
+ if(d>lim)s=1;
+ else if(d<-lim)s=-1;
+ if(d>far)ptX[slot]=e.clientX-far;
+ else if(d<-far)ptX[slot]=e.clientX+far;
+ return s;
+}
 function slotOf(id){
  for(let i=0;i<8;i++)if(ptIds[i]===id)return i;
  return-1;
@@ -25,7 +34,7 @@ ctrl.addEventListener('pointerdown',e=>{
  ensureAudio();
  const slot=slotOf(-1);
  if(slot<0)return;
- ptIds[slot]=e.pointerId;ptSide[slot]=sideOf(e);
+ ptIds[slot]=e.pointerId;ptX[slot]=e.clientX;ptSide[slot]=save.move?0:sideOf(e);
  try{ctrl.setPointerCapture(e.pointerId)}catch(err){}
  recomputeDir();
  const k=rpHead;
@@ -37,7 +46,7 @@ ctrl.addEventListener('pointerdown',e=>{
 ctrl.addEventListener('pointermove',e=>{
  const slot=slotOf(e.pointerId);
  if(slot<0)return;
- const s=sideOf(e);
+ const s=save.move?slideSide(e,slot):sideOf(e);
  if(s!==ptSide[slot]){ptSide[slot]=s;recomputeDir();vibrate(4)}
 });
 function releasePointer(e){
@@ -78,12 +87,4 @@ function wake(on){
   wl.release().catch(()=>{});
   wl=null;
  }
-}
-function toggleFs(){
- const el=document.documentElement;
- if(document.fullscreenElement){
-  document.exitFullscreen().catch(()=>{});
- }else if(el.requestFullscreen){
-  el.requestFullscreen().catch(()=>{});
- }else toast('이 브라우저는 전체화면을 지원하지 않아요');
 }

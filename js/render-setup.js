@@ -1,10 +1,9 @@
 'use strict';
 function calcDpr(){
- const dev=window.devicePixelRatio||1;
- let r=save.res===0?1:(save.res===1?Math.max(2,Math.min(dev,2)):Math.min(3,Math.max(dev,2)));
+ let r=DPQuality.ratio;
  const px=cssW*cssH*r*r;
  if(px>8e6)r=Math.sqrt(8e6/(cssW*cssH));
- return Math.max(1,r);
+ return r;
 }
 function fitRoom(){
  const u=Math.min(cssW,cssH)/100*dpr;

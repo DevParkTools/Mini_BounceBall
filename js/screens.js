@@ -167,40 +167,12 @@ screens.select.addEventListener('pointerup',e=>{
 });
 screens.select.addEventListener('pointercancel',()=>{swipeOn=false});
 
-function setSw(b,v){b.classList.toggle('on',!!v)}
-function bindSeg(id,key,after){
- const kids=Array.prototype.slice.call($(id).children);
- kids.forEach(b=>b.addEventListener('click',()=>{
-  ensureAudio();sfx.click();
-  save[key]=+b.dataset.v;
-  writeSave();
-  syncSeg(id,key);
-  after();
- }));
-}
-function syncSeg(id,key){
- Array.prototype.forEach.call($(id).children,b=>b.classList.toggle('on',+b.dataset.v===save[key]));
-}
-function refreshSkins(){
- const rs=rateSum();
- Array.prototype.forEach.call($('segSkin').children,(b,i)=>{
-  b.textContent=SKIN_NAMES[i]+(rs<SKIN_NEED[i]?' 🔒':'');
- });
- syncSeg('segSkin','skin');
-}
-function refreshSettings(){
- rSfx.value=save.sfxV;rBgm.value=save.bgmV;
- if(save.skin<0||save.skin>=SKIN_COL.length)save.skin=0;
- refreshSkins();
- setSw(tVib,save.vib);setSw(tFps,save.showFps);setSw(tArrows,save.arrows);
- setSw(tRot,DPRotate.on);syncSeg('segRes','res');syncSeg('segFps','fps');
- fpsEl.style.display=save.showFps?'block':'none';
+function refreshArrows(){
  stageEl.classList.toggle('noarrows',!save.arrows);
 }
-function openSettings(from){
- settingsFrom=from;
- refreshSettings();
- show('settings');
+function refreshSettings(){
+ if(save.skin<0||save.skin>=SKIN_COL.length)save.skin=0;
+ refreshArrows();
 }
 function pad(n){return n<10?'0'+n:''+n}
 function refreshSave(){
@@ -250,25 +222,20 @@ bind('bStart',()=>go(()=>{
  if(firstUncleared()===0&&!save.cleared[0])startStage(0);
  else toSelect();
 }));
-bind('bSettings',()=>openSettings('title'));
+bind('bSettings',()=>DPSettings.open());
 bind('bSaveMenu',()=>{refreshSave();show('save')});
 bind('bSelBack',()=>go(toTitle));
 bind('wPrev',()=>changeWorld(-1));
 bind('wNext',()=>changeWorld(1));
-bind('bSetBack',()=>{if(settingsFrom==='pause')show('pause');else toTitle()});
 bind('bSaveBack',toTitle);
 bind('bPause',pauseGame);
 bind('bRetry',()=>{if(VS)respawn();else startStage(stageIdx,daily)});
 bind('bResume',resumeGame);
 bind('bPRetry',()=>startStage(stageIdx,daily));
-bind('bPSettings',()=>openSettings('pause'));
+bind('bPSettings',()=>DPSettings.open());
 bind('bPSelect',()=>go(toSelect));
 bind('bNext',()=>go(()=>startStage(stageIdx+1)));
 bind('bCSelect',()=>go(toSelect));
-bind('tVib',()=>{save.vib^=1;writeSave();refreshSettings();vibrate(30)});
-bind('tFps',()=>{save.showFps^=1;writeSave();refreshSettings()});
-bind('tArrows',()=>{save.arrows^=1;writeSave();refreshSettings()});
-bind('bFs',toggleFs);
 bind('bSaveNow',()=>{
  writeSave();refreshSave();
  toast(saveOk?'저장했어요':'저장할 수 없어요');
@@ -306,21 +273,3 @@ bResetData.addEventListener('click',()=>{
  refreshSave();
  toast('초기화했어요');
 });
-rSfx.addEventListener('input',()=>{save.sfxV=+rSfx.value;applyAudioOpts()});
-rSfx.addEventListener('change',()=>{writeSave();ensureAudio();sfx.click()});
-rBgm.addEventListener('input',()=>{save.bgmV=+rBgm.value;applyAudioOpts()});
-rBgm.addEventListener('change',()=>{writeSave();ensureAudio()});
-Array.prototype.forEach.call($('segSkin').children,b=>b.addEventListener('click',()=>{
- ensureAudio();sfx.click();
- const v=+b.dataset.v,rs=rateSum();
- if(rs<SKIN_NEED[v]){toast('별점 '+SKIN_NEED[v]+'개가 필요해요 (현재 '+rs+')');return}
- save.skin=v;
- writeSave();
- syncSeg('segSkin','skin');
-}));
-const tRot=$('tRot');
-tRot.parentNode.style.display=DPRotate.can?'':'none';
-tRot.addEventListener('click',()=>{ensureAudio();sfx.click();DPRotate.toggle()});
-DPRotate.onChange(v=>setSw(tRot,v));
-bindSeg('segRes','res',layout);
-bindSeg('segFps','fps',()=>{});
