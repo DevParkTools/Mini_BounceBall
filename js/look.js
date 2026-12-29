@@ -11,7 +11,7 @@ vec3 up=s+uHot*g*(1.-al);float ua=min(1.,al+g*.7);
 gl_FragColor=mix(vec4(up,ua),vec4(c,1.),m)*.92;}`,['uDeep','uHot']);
  const xs=new Float32Array(TN+1),ys=new Float32Array(TN+1);
  const COL=['#ffb06a','#8fe0ff','#ffd84a','#d9a6ff'];
- let tick=0,k=0,f=0,prev=-1,stars=0,on=null;
+ let tick=0,f=0,prev=-1,stars=0,on=null;
  return{
   back(){
    if(!lava||GFX.level()>2)return;
@@ -34,14 +34,12 @@ gl_FragColor=mix(vec4(up,ua),vec4(c,1.),m)*.92;}`,['uDeep','uHot']);
   },
   post(x,y){
    if(state!==prev){
-    if(state===DEAD)k=1;
-    if(state===WIN){k=0.8;f=1;}
+    if(state===WIN)f=1;
     prev=state;
    }
    if(starsLeft<stars&&state!==INTRO)f=Math.max(f,0.75);
    stars=starsLeft;
-   if(state!==PAUSE){k*=0.93;f*=0.94;}
-   GFX.radial(ctx,cv,k,x,y);
+   if(state!==PAUSE)f*=0.94;
    GFX.flare(ctx,x,y,cw*0.5,ch*0.5,Math.min(cw,ch)*0.34,f);
   }
  };

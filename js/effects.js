@@ -72,7 +72,7 @@ function updateFx(dt){
  if(flashA<0)flashA=0;
  if(zoomT>0){
   zoomT-=dt;
-  zoomK=1+0.045*Math.sin(Math.max(0,zoomT)/0.7*Math.PI);
+  zoomK=1+0.015*Math.sin(Math.max(0,zoomT)/0.7*Math.PI);
  }else zoomK=1;
 }
 

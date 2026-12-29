@@ -53,8 +53,8 @@ function renderGame(){
  drawAmbient(th.fx);
  let sxo=0,syo=0;
  if(shake>0.01){
-  sxo=Math.round((Math.random()-0.5)*shake*ts*0.45);
-  syo=Math.round((Math.random()-0.5)*shake*ts*0.45);
+  sxo=Math.round((Math.random()-0.5)*shake*ts*0.15);
+  syo=Math.round((Math.random()-0.5)*shake*ts*0.15);
  }
  const S=ts*zoomK;
  const ccx=rox+vcols*ts*0.5,ccy=roy+vrows*ts*0.5;
@@ -257,7 +257,7 @@ function renderGame(){
  }
  ctx.globalAlpha=1;
  if(flashA>0.01){
-  ctx.globalAlpha=Math.min(1,flashA);
+  ctx.globalAlpha=Math.min(1,flashA)*0.35;
   ctx.fillStyle=flashC===0?'#ffffff':'#ff3d4d';
   ctx.fillRect(0,0,cw,ch);
   ctx.globalAlpha=1;
