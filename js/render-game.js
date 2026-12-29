@@ -49,6 +49,7 @@ function renderGame(){
  ctx.globalAlpha=1;
  ctx.globalCompositeOperation='source-over';
  ctx.drawImage(bgCache,0,0);
+ Look.back();
  drawAmbient(th.fx);
  let sxo=0,syo=0;
  if(shake>0.01){
@@ -195,6 +196,7 @@ function renderGame(){
   }
   if(VS)drawGhost(OX,OY,S);
   ctx.globalCompositeOperation='lighter';
+  if(bsc>0&&state!==DEAD)Look.trail(ibx,iby);
   for(let k=1;k<trCount;k++){
    const idx=(trHead-1-k+TN*2)%TN;
    const f=k/TN;
@@ -260,6 +262,7 @@ function renderGame(){
   ctx.fillRect(0,0,cw,ch);
   ctx.globalAlpha=1;
  }
+ Look.post(OX+bx*S,OY+by*S);
  ctx.fillStyle=vigGrad;
  ctx.fillRect(0,0,cw,ch);
  if(rows>vrows&&prgFar>3){

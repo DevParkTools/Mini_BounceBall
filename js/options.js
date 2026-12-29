@@ -10,6 +10,7 @@ DPSettings.setup({
  rows:[
   optVol('배경음','bgmV'),
   optVol('효과음','sfxV'),
+  { tab: 'screen', type: 'toggle', label: '특수 효과', hint: '끄면 화면이 단순해지고 배터리를 아낍니다', get: () => GFX.on, set: v => { GFX.on = v; } },
   {tab:'screen',type:'choice',label:'프레임 제한',options:[[0,'없음'],[1,'60'],[2,'30']],get:()=>save.fps,set:v=>{save.fps=v}},
   {tab:'control',type:'choice',label:'이동 방식',hint:'좌우 반씩 누르거나, 누른 채 밀어서 움직입니다',options:[[0,'좌우 누르기'],[1,'밀어서']],get:()=>save.move,set:v=>{save.move=v;clearInput()}},
   optSwitch('control','터치 화살표','arrows'),
